@@ -5,9 +5,10 @@ import { About } from './sections/About';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
 import { Contact } from './sections/Contact';
+import { Focus } from './sections/Focus';
+import { Toolkit } from './sections/Toolkit';
 import { Footer } from './sections/Footer';
 import { ProjectDetail } from './sections/ProjectDetail';
-import { Background } from './components/Background';
 import { useHashRoute } from './hooks/useHashRoute';
 import { smoothScrollTo } from './utils/smoothScroll';
 
@@ -30,18 +31,18 @@ function App() {
         Skip to content
       </a>
 
-      <Background />
-
       <Navigation />
-      <main id="main-content" role="main">
+      <main id="main-content" role="main" className="frame">
         {route.name === 'project' ? (
           <ProjectDetail slug={route.slug} />
         ) : (
           <>
             <Hero />
-            <About />
             <Projects />
+            <Focus />
             <Experience />
+            <About />
+            <Toolkit />
             <Contact />
           </>
         )}

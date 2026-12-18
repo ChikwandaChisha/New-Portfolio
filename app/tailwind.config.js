@@ -29,6 +29,7 @@ module.exports = {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+          lighter: "hsl(var(--accent-lighter))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
@@ -38,15 +39,10 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Amber accent, exposed directly for convenience
-        amber: {
-          DEFAULT: '#E0A458',
-          soft: '#EAB878',
-          deep: '#C4863A',
-        },
+        success: "hsl(var(--success))",
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['General Sans', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: {

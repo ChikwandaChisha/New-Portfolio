@@ -28,7 +28,15 @@ type Block =
       monoCols?: number[];
       note?: string;
     }
-  | { kind: 'gallery'; index: string; title: string; images: { src: string; alt: string; caption: string }[] }
+  | {
+      kind: 'gallery';
+      index: string;
+      title: string;
+      intro?: string;
+      /** Tall phone screens: laid out side by side, without a card frame. */
+      phones?: boolean;
+      images: { src: string; alt: string; caption: string }[];
+    }
   | { kind: 'tags'; index: string; title: string; items: string[] };
 
 interface ProjectContent {
@@ -473,8 +481,23 @@ npm run dev`,
         ],
       },
       {
-        kind: 'stages',
+        kind: 'gallery',
         index: '02',
+        title: 'Early design mockups',
+        intro:
+          'Screens from the first round of design, before the build. The shipped app keeps the swipe-card idea but differs in the details.',
+        phones: true,
+        images: [
+          { src: '/soundswipe/welcome.png', alt: 'SoundSwipe welcome screen mockup', caption: 'Welcome' },
+          { src: '/soundswipe/login.png', alt: 'SoundSwipe sign-in screen mockup', caption: 'Sign in' },
+          { src: '/soundswipe/personalize.png', alt: 'SoundSwipe search personalization screen mockup', caption: 'Personalize the search' },
+          { src: '/soundswipe/swipe.png', alt: 'SoundSwipe swipe card mockup', caption: 'The swipe card' },
+          { src: '/soundswipe/playlist.png', alt: 'SoundSwipe add-to-playlist screen mockup', caption: 'Add to a playlist' },
+        ],
+      },
+      {
+        kind: 'stages',
+        index: '03',
         title: 'The swipe deck',
         intro:
           'The feed is the part I spent the most time on: a direction-locked, physics-based swipe card built with gesture-handler and Reanimated.',
@@ -505,7 +528,7 @@ npm run dev`,
       },
       {
         kind: 'prose',
-        index: '03',
+        index: '04',
         title: 'Architecture',
         body: [
           'The client is a React Native and Expo app (Expo SDK 52) with a 4-screen navigation stack (login, profile, create-search, and the feed), and Firebase handles email and password auth. An Express API on Render sits behind it, keeping users and search sessions in Firestore and calling an LLM service for recommendations, feedback, and artist descriptions.',
@@ -514,7 +537,7 @@ npm run dev`,
       },
       {
         kind: 'bullets',
-        index: '04',
+        index: '05',
         title: 'Engineering challenges',
         items: [
           'Fixed an overplay bug where fast swiping left several previews playing at once. Each card unloads its sound before loading the next and again on unmount, which is the lifecycle-correct way to handle audio in React.',
@@ -526,7 +549,7 @@ npm run dev`,
       },
       {
         kind: 'tags',
-        index: '05',
+        index: '06',
         title: 'Stack',
         items: ['React Native', 'Expo', 'Reanimated', 'Apple MusicKit', 'Firebase', 'Firestore', 'Express'],
       },
@@ -566,7 +589,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="mt-4 text-3xl font-semibold tracking-tight outline-none"
+          className="mt-4 text-3xl font-medium outline-none"
         >
           That project doesn’t exist
         </h1>
@@ -581,22 +604,24 @@ export function ProjectDetail({ slug }: { slug: string }) {
   }
 
   return (
-    <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-24">
+    <article className="page-gutter max-w-3xl mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-24">
       <ScrollReveal>
         <BackLink />
 
-        <p className="mt-8 label-mono text-accent">{content.eyebrow}</p>
+        <div className="mt-8">
+          <span className="tag font-pixel">{content.eyebrow}</span>
+        </div>
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight outline-none"
+          className="mt-5 text-4xl sm:text-[3.5rem] sm:leading-[4rem] font-medium outline-none"
         >
           {content.title}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{content.summary}</p>
 
         {/* Meta */}
-        <dl className="mt-8 grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-4 gap-px border border-border rounded-sm bg-border overflow-hidden">
+        <dl className="ui mt-8 grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-4 gap-px bg-border overflow-hidden">
           {content.meta.map((m) => (
             <div key={m.label} className="bg-card px-4 py-3">
               <dt className="label-mono text-muted-foreground/70">{m.label}</dt>
@@ -612,7 +637,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                 href={content.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-accent h-9 sm:h-10 px-3.5 sm:px-4 text-xs sm:text-sm font-medium text-accent-foreground transition hover:brightness-110 w-full min-[400px]:w-auto"
+                className="group btn btn-md btn-primary w-full min-[400px]:w-auto"
               >
                 <span>Visit site</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -623,7 +648,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                 href={content.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 border border-border rounded-sm h-9 sm:h-10 px-3.5 sm:px-4 text-xs sm:text-sm text-foreground transition-colors hover:border-accent hover:text-accent w-full min-[400px]:w-auto"
+                className="group btn btn-md btn-neutral w-full min-[400px]:w-auto"
               >
                 <Github size={16} aria-hidden="true" />
                 <span>View source on GitHub</span>
@@ -677,7 +702,7 @@ function BlockView({ block }: { block: Block }) {
             >
               {block.flow.map((f, i) => (
                 <span key={f} className="flex items-center gap-2">
-                  <span className="border border-border rounded-sm px-3 py-1 text-foreground">{f}</span>
+                  <span className="tag !text-foreground">{f}</span>
                   {i < block.flow!.length - 1 && <span className="text-accent">→</span>}
                 </span>
               ))}
@@ -688,9 +713,9 @@ function BlockView({ block }: { block: Block }) {
             {block.stages.map((stage) => (
               <StaggerItem key={stage.step}>
                 <div className="grid grid-cols-[auto_1fr] gap-x-4 sm:gap-x-8 py-6 border-b border-border">
-                  <span className="label-mono text-accent pt-1">{stage.step}</span>
+                  <span className="label-mono text-accent pt-0.5">{stage.step}</span>
                   <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    <h3 className="text-lg font-medium text-foreground">
                       {stage.name}
                     </h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
@@ -732,11 +757,11 @@ function BlockView({ block }: { block: Block }) {
             <p className="text-[15px] leading-relaxed text-muted-foreground">{block.intro}</p>
           )}
           <div
-            className={`overflow-x-auto border border-border rounded-sm bg-card ${
+            className={`ui overflow-x-auto !bg-[#0f1013] ${
               block.intro ? 'mt-5' : ''
             }`}
           >
-            <pre className="p-5 text-xs sm:text-[13px] leading-relaxed font-mono text-foreground">
+            <pre className="p-5 text-xs sm:text-[13px] leading-relaxed font-mono text-zinc-100">
               <code>{block.code}</code>
             </pre>
           </div>
@@ -750,7 +775,7 @@ function BlockView({ block }: { block: Block }) {
             <p className="text-[15px] leading-relaxed text-muted-foreground">{block.intro}</p>
           )}
           <div
-            className={`overflow-x-auto border border-border rounded-sm ${block.intro ? 'mt-5' : ''}`}
+            className={`ui overflow-x-auto ${block.intro ? 'mt-5' : ''}`}
           >
             <table className="w-full border-collapse text-sm">
               <thead>
@@ -803,7 +828,7 @@ function BlockView({ block }: { block: Block }) {
             {block.items.map((t) => (
               <span
                 key={t}
-                className="font-mono text-[12px] text-muted-foreground border border-border rounded-sm px-2.5 py-1"
+                className="tag"
               >
                 {t}
               </span>
@@ -837,14 +862,21 @@ function Gallery({ block }: { block: Extract<Block, { kind: 'gallery' }> }) {
 
   return (
     <Section index={block.index} title={block.title}>
-      <div className="space-y-8">
+      {block.intro && (
+        <p className="mb-6 text-[15px] leading-relaxed text-muted-foreground">{block.intro}</p>
+      )}
+      <div className={block.phones ? 'grid grid-cols-2 sm:grid-cols-3 items-end gap-x-6 gap-y-8' : 'space-y-8'}>
         {block.images.map((img, i) => (
           <figure key={img.src}>
             <button
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Expand image: ${img.caption}`}
-              className="group block w-full overflow-hidden border border-border rounded-sm bg-card cursor-zoom-in transition-colors hover:border-accent/60"
+              className={
+                block.phones
+                  ? 'group block w-full cursor-zoom-in'
+                  : 'ui group block w-full overflow-hidden cursor-zoom-in transition-shadow hover:shadow-[0_0_0_1px_hsl(var(--accent)/0.55),var(--shadow-ui)]'
+              }
             >
               <img
                 src={img.src}
@@ -859,7 +891,9 @@ function Gallery({ block }: { block: Extract<Block, { kind: 'gallery' }> }) {
                 }}
               />
             </button>
-            <figcaption className="mt-3 text-sm text-muted-foreground">{img.caption}</figcaption>
+            <figcaption className={`mt-3 text-sm text-muted-foreground ${block.phones ? 'text-center' : ''}`}>
+              {img.caption}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -877,7 +911,7 @@ function Gallery({ block }: { block: Extract<Block, { kind: 'gallery' }> }) {
             type="button"
             onClick={() => setActive(null)}
             aria-label="Close full-screen image"
-            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center border border-border rounded-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="absolute top-4 right-4 btn btn-md btn-neutral btn-icon-only !w-10"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -885,7 +919,7 @@ function Gallery({ block }: { block: Extract<Block, { kind: 'gallery' }> }) {
             src={current.src}
             alt={current.alt}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] max-w-full w-auto object-contain border border-border rounded-sm"
+            className="max-h-[85vh] max-w-full w-auto object-contain rounded-xl shadow-[0_0_0_1px_hsl(var(--border)),var(--shadow-ui)]"
           />
           <p className="max-w-2xl text-center text-sm text-muted-foreground">{current.caption}</p>
         </div>
@@ -906,10 +940,10 @@ function Section({
   return (
     <ScrollReveal className="mt-16">
       <div className="flex items-center gap-4">
-        <span className="label-mono text-accent">{index}</span>
+        <span className="tag font-pixel text-accent">{index}</span>
         <span className="h-px flex-1 bg-border" aria-hidden="true" />
       </div>
-      <h2 className="mt-5 text-2xl font-semibold tracking-tight text-foreground">{title}</h2>
+      <h2 className="mt-5 text-[1.75rem] leading-9 font-medium text-foreground">{title}</h2>
       <div className="mt-6">{children}</div>
     </ScrollReveal>
   );

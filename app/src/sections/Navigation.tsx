@@ -1,29 +1,21 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { goToSection } from '@/utils/smoothScroll';
 import { useHashRoute } from '@/hooks/useHashRoute';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 const navLinks = [
-  { name: 'About', href: '#about', index: '01' },
-  { name: 'Projects', href: '#projects', index: '02' },
-  { name: 'Experience', href: '#experience', index: '03' },
-  { name: 'Contact', href: '#contact', index: '04' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
 ];
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const route = useHashRoute();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -76,68 +68,60 @@ export function Navigation() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      <header
         aria-label="Main navigation"
-        className={`site-header fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          isScrolled
-            ? 'bg-background/85 backdrop-blur-md border-b border-border'
-            : 'bg-transparent border-b border-transparent'
-        }`}
+        className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md"
       >
-        <div className="page-gutter max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          <a
-            href="#"
-            onClick={scrollTop}
-            className="group flex items-center gap-2.5 text-foreground"
-            aria-label="Back to top"
-          >
-            <span className="flex h-7 w-7 items-center justify-center border border-border text-[11px] font-mono font-medium text-accent transition-colors group-hover:border-accent">
+        <div className="frame md:border-transparent">
+        <div className="wrap flex h-16 items-center justify-between gap-6">
+          <a href="#" onClick={scrollTop} className="flex items-center gap-2.5 text-foreground" aria-label="Back to top">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-foreground text-background font-pixel text-[13px]">
               CC
             </span>
-            <span className="text-sm font-medium tracking-tight hidden sm:inline">
-              Chikwanda Chisha
-            </span>
+            <span className="text-lg font-medium">Chikwanda Chisha</span>
           </a>
 
-          <div className="flex items-center gap-3 lg:gap-6">
-            <nav className="hidden lg:flex items-center gap-8" aria-label="Sections">
-              {navLinks.map((link) => {
-                const active = activeSection === link.href.slice(1);
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    aria-current={active ? 'true' : undefined}
-                    className={`group flex items-center gap-1.5 label-mono transition-colors ${
-                      active ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    <span className={active ? 'text-accent' : 'text-muted-foreground/60'}>
-                      {link.index}
-                    </span>
-                    <span>{link.name}</span>
-                  </a>
-                );
-              })}
-            </nav>
+          <nav className="hidden lg:flex flex-1 items-center gap-7 pl-10" aria-label="Sections">
+            {navLinks.map((link) => {
+              const active = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  aria-current={active ? 'true' : undefined}
+                  className={`text-[15px] transition-colors ${
+                    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+          </nav>
 
+          <div className="flex items-center gap-2">
             <ThemeToggle />
-
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, '#contact')}
+              className="btn btn-md btn-primary hidden sm:inline-flex"
+            >
+              Contact me
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
             <button
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
-              className="lg:hidden flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="lg:hidden btn btn-sm btn-neutral btn-icon-only"
             >
               {isMobileMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>
           </div>
         </div>
-      </motion.header>
+        </div>
+      </header>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -150,19 +134,15 @@ export function Navigation() {
             aria-label="Navigation menu"
             className="fixed inset-0 z-40 bg-background lg:hidden"
           >
-            <nav
-              aria-label="Mobile navigation"
-              className="page-gutter flex flex-col justify-center h-full px-8 gap-1"
-            >
-              {navLinks.map((link) => (
+            <nav aria-label="Mobile navigation" className="page-gutter flex h-full flex-col px-5 pt-24 pb-8">
+              {[...navLinks, { name: 'Contact', href: '#contact' }].map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="flex items-baseline gap-4 py-4 border-b border-border text-foreground hover:text-accent transition-colors"
+                  className="border-b border-border py-4 text-2xl font-medium text-foreground transition-colors hover:text-accent"
                 >
-                  <span className="label-mono text-muted-foreground/70">{link.index}</span>
-                  <span className="text-3xl font-medium tracking-tight">{link.name}</span>
+                  {link.name}
                 </a>
               ))}
             </nav>

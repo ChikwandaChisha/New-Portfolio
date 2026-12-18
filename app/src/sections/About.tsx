@@ -1,101 +1,79 @@
+import { Check, GraduationCap } from 'lucide-react';
 import { ScrollReveal } from '@/components/ScrollReveal';
-import { SectionHeading } from '@/components/SectionHeading';
 
-const awards = [
-  'Dartmouth Honor List',
-  'EE Just STEM Fellow',
-  'EE Just Research Fund',
-  'First Quantum Mine Scholarship',
+const stats = [
+  { value: '3+', label: 'Years building' },
+  { value: '5', label: 'Projects' },
+  { value: '1', label: 'IEEE paper' },
 ];
 
-const coursework = [
-  'Machine Learning',
-  'NLP',
-  'Software Design',
-  'Game Theory',
-  'Privacy & Cyber Security',
-  'Data Structures & Algorithms',
+const points = [
+  'BA in Computer Science at Dartmouth College, 2022–2026.',
+  'Dartmouth Honor List, EE Just STEM Fellow and Research Fund, First Quantum Mine Scholarship.',
+  'Coursework in machine learning, NLP, software design, game theory, privacy and security, and algorithms.',
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeading index="01" title="About" note="Who I am" />
-
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
-          <ScrollReveal className="lg:col-span-5">
-            <div className="relative border border-border rounded-sm overflow-hidden bg-card">
-              <img
-                src="/profile-new.jpg"
-                alt="Chikwanda Chisha"
-                className="w-full aspect-[4/5] object-cover"
-                loading="lazy"
-              />
-            </div>
-            <p className="label-mono text-muted-foreground mt-3">Chikwanda Chisha</p>
-          </ScrollReveal>
-
-          <div className="lg:col-span-7">
-            <ScrollReveal>
-              <div className="space-y-5 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-2xl">
-                <p>
-                  I'm a computer science student at Dartmouth working at the intersection of
-                  AI and security.
-                </p>
-                <p>
-                  I care about software that's precise, reliable, and genuinely useful. Outside
-                  the terminal, you'll usually find me playing chess, sudoku, or working out.
-                </p>
+    <section id="about" className="band">
+      <div className="wrap grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <ScrollReveal className="order-2 lg:order-1">
+          <figure className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[1.25rem] bg-card p-2 shadow-[0_0_0_1px_hsl(var(--border)),var(--shadow-ui)]">
+            <img
+              src="/profile-new.jpg"
+              alt="Chikwanda Chisha"
+              loading="lazy"
+              className="aspect-[4/4.2] w-full rounded-[0.875rem] object-cover"
+            />
+            <figcaption className="px-3 pb-2 pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[15px] font-medium text-foreground">Chikwanda Chisha</p>
+                  <p className="text-[13px] text-muted-foreground">Software Engineer · Dartmouth CS</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-success/15 px-2 py-1 text-[12px] font-medium text-success">
+                  <Check size={13} aria-hidden="true" /> Open to work
+                </span>
               </div>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <dl className="mt-10 grid sm:grid-cols-2 gap-px bg-border border border-border rounded-sm overflow-hidden">
-                <div className="bg-background p-5">
-                  <dt className="label-mono text-muted-foreground">Experience</dt>
-                  <dd className="mt-2 text-2xl font-semibold text-foreground">3+ years</dd>
-                  <dd className="text-sm text-muted-foreground mt-1">Research &amp; industry</dd>
-                </div>
-                <div className="bg-background p-5">
-                  <dt className="label-mono text-muted-foreground">Education</dt>
-                  <dd className="mt-2 text-2xl font-semibold text-foreground">Dartmouth</dd>
-                  <dd className="text-sm text-muted-foreground mt-1">BA Computer Science, 2022–2026</dd>
-                </div>
+              <dl className="mt-4 grid grid-cols-3 rounded-xl p-3.5 ring-1 ring-border">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="text-[15px] font-medium text-foreground">{s.value}</dd>
+                    <dd className="text-[11px] text-soft">{s.label}</dd>
+                  </div>
+                ))}
               </dl>
-            </ScrollReveal>
+            </figcaption>
+          </figure>
+        </ScrollReveal>
 
-            <ScrollReveal>
-              <div className="mt-10">
-                <h3 className="label-mono text-muted-foreground mb-4">Awards &amp; Honors</h3>
-                <ul className="grid sm:grid-cols-2 gap-y-2.5 gap-x-6">
-                  {awards.map((a) => (
-                    <li key={a} className="flex items-start gap-2.5 text-sm text-foreground">
-                      <span className="mt-2 h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <div className="mt-10">
-                <h3 className="label-mono text-muted-foreground mb-4">Relevant Coursework</h3>
-                <div className="flex flex-wrap gap-2">
-                  {coursework.map((c) => (
-                    <span
-                      key={c}
-                      className="font-mono text-xs text-muted-foreground border border-border rounded-sm px-2.5 py-1"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
+        <ScrollReveal className="order-1 lg:order-2">
+          <span className="inline-flex items-center gap-2 border-b border-border pb-2 font-pixel text-[13px] text-foreground">
+            <GraduationCap size={15} aria-hidden="true" />
+            About me
+          </span>
+          <h2 className="mt-8 text-[2rem] leading-[2.5rem] md:text-5xl md:leading-[3.5rem] font-medium text-foreground">
+            Precise, reliable software.
+            <br />
+            <span className="text-soft">At the edge of AI and security.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+            I'm a computer science student at Dartmouth working at the intersection of AI and security.
+            I care about software that's precise, reliable, and genuinely useful. Outside the terminal,
+            you'll usually find me playing chess, sudoku, or working out.
+          </p>
+          <ol className="mt-10 space-y-4">
+            {points.map((p, i) => (
+              <li key={p} className="flex items-start gap-4 text-[16px] leading-relaxed text-foreground">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-pixel text-[11px] text-accent ring-1 ring-border">
+                  {i + 1}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ol>
+        </ScrollReveal>
       </div>
     </section>
   );
